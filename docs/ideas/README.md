@@ -7,13 +7,12 @@ This is a permanent archive of every PRD, including those that were ultimately
 rejected, so that future readers can see why an idea was turned down.
 
 A PRD describes a need — a problem, the desired outcome, the scope, and the
-rules. Technical decisions belong in the [ADRs](../decisions/).
-
-Small changes do not need a PRD.
+proposed requirements. Technical decisions belong in the [ADRs](../decisions/).
 
 ## Structure
 
-One directory per PRD:
+Copy [the template](./TEMPLATE.md) to `docs/ideas/<slug>/README.md` and add
+the PRD to the index below. Keep its status in the index up to date.
 
 ```plaintext
 ideas/

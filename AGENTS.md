@@ -71,13 +71,16 @@ TypeScript source directly.
 
 - **`docs/ideas/`** — Product requirements documents (PRDs) for new ideas.
 
-- **`docs/specs/`** — Requirements specification and change proposals.
+- **`docs/specs/`** — Current context, behaviors, and qualities.
 
 - **`docs/plans/`** — Delivery plans.
 
 - **`docs/decisions/`** — Architecture decision records (ADRs).
 
 ## Documentation
+
+See [Choosing what to document](./CONTRIBUTING.md#choosing-what-to-document)
+for when to use each document. Small changes can go straight to implementation.
 
 - You MUST update an extension's `README.md` when its behavior changes.
 
@@ -87,20 +90,23 @@ TypeScript source directly.
 
 - [**ADRs**](./docs/decisions/README.md) record why the extensions are designed
   as they are. Read the relevant ones before you change the design of an
-  existing extension or the installer. Merged ADRs MUST be treated as immutable,
+  existing extension or the installer. Write an ADR before building each new
+  harness component, per [ADR 0014](./docs/decisions/0014/README.md).
+  Merged ADRs MUST be treated as immutable,
   except for style edits and to change their status. To revisit a past decision,
   write a new ADR that supersedes the previous one.
 
-- [**PRDs**](./docs/ideas/README.md) describe what to build next, and why. They
+- [**PRDs**](./docs/ideas/README.md) propose changes and explain why. They
   MUST NOT contain code or technical designs, which belong in ADRs. Add each new
   PRD to the index. A PRD MUST be treated as immutable once it is accepted or
   rejected, except to change its status.
 
-- [**Requirements specification**](./docs/specs/README.md) describes how the
-  extensions and installer behave. Update it alongside the implementation.
+- [**Requirements specification**](./docs/specs/README.md) describes current
+  behavior and qualities. Update the affected files and index alongside the
+  implementation.
 
-- [**Delivery plans**](./docs/plans/README.md) break work into tasks and
-  record dependencies. Track task status in the linked issues or pull requests.
+- [**Delivery plans**](./docs/plans/README.md) are optional. Use them to
+  sequence tasks. Track progress in the linked issues or pull requests.
 
 - You MUST read the [**style guide**](./docs/style/README.md) before writing or
   reviewing code. It takes precedence over the technical standards listed under

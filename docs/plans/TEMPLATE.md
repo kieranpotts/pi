@@ -7,34 +7,21 @@
 
 ## Status
 
-DRAFT | PLANNED | IN PROGRESS | DONE | ABANDONED
+DRAFT | IN PROGRESS | DONE | ABANDONED
 
 ## References
 
-- **Implements** — Link to the proposal in `docs/specs/<slug>/README.md` or
-  the relevant requirement in `docs/specs/SPECIFICATION.md`.
-
-- **Informed by** — Link to the relevant ADRs in `docs/decisions/`.
-
-## Summary
-
-What will a Pi user be able to do when this plan is complete? Give a command
-or a short interaction that demonstrates the result.
-
-## Scope
-
-Name the affected extensions, bundled roles, and installer changes. State
-which existing workflows must remain unchanged.
+Link to the relevant PRD, requirements, or ADRs. For example, a plan to
+update the installer could link to `docs/specs/qualities/Q1.md` to explain
+which user files to preserve.
 
 ## Approach
 
-Explain the order of the changes and how you will verify each step. Consider
-both a fresh installation and a user updating an existing Pi setup.
+Explain the order of work and any constraints on what can ship together.
 
 ## Task breakdown
 
-Replace the examples with tasks and links to their issues or pull requests.
-Keep task IDs stable and update the graph when dependencies change.
+Keep task IDs stable. Link each task to its issue or pull request.
 
 | ID  | Task                                         | Tracker | Depends on |
 | --- | -------------------------------------------- | ------- | ---------- |
@@ -43,16 +30,11 @@ Keep task IDs stable and update the graph when dependencies change.
 | T03 | Document how role updates work               | #NN     | T01        |
 | T04 | Verify fresh installs and updates            | #NN     | T02, T03   |
 
-## Dependency graph
+## Verification
 
-```mermaid
-graph LR
-  T01 --> T02
-  T01 --> T03
-  T02 --> T04
-  T03 --> T04
-```
+How will you check the result? For installer changes, cover both a fresh
+installation and an update to an existing Pi setup.
 
-## Open questions
+## Open questions (optional)
 
 Which decisions could change the sequence or scope of the work?

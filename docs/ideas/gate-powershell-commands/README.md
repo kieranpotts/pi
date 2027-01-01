@@ -12,36 +12,18 @@ DRAFT
 
 ## Summary
 
-On Windows, Pi can now let a model run PowerShell commands. At this time,
-neither of the `*-gate` extensions checks those commands. So models can freely
-use PowerShell to change files, read secrets, or run any program without the
-user's approval.
+Users who install `command-gate` should get the same protection for PowerShell
+commands as they do for Bash commands.
 
-PowerShell commands should get the same protection as Bash commands.
+## Motivation
 
-## Outcome
+On Windows, a model can use Pi's PowerShell tool to change files, read secrets,
+or run programs without approval. Neither gate checks these commands.
+[`command-gate` covers Bash](../../specs/behaviors/B4.md), and `tool-gate`
+doesn't inspect commands.
 
-- **Problem** — People install `command-gate` so that a model can't run an
-  unfamiliar command without asking. If they also turn on Pi's PowerShell tool,
-  that protection has a hole in it, and nothing warns them. `tool-gate` doesn't
-  help, because it doesn't look at commands.
-
-- **Goal** — A user who has installed `command-gate` can rely on it for every
-  command that a model runs through Pi's own tools, whichever shell is in use.
-
-- **Why now?** — Pi added the PowerShell tool in v0.84.3. The gap came to light
-  when this project moved from Pi v0.82.0 to v1.12.0.
-
-- **Success measure** — With `command-gate` installed, no PowerShell command
-  from a model runs unless the gate allows it or the user approves it.
-
-## Stakeholders
-
-- **Users of Pi on Windows** who turn on the PowerShell tool. They are the only
-  people exposed today.
-
-- **The maintainer**, who decides whether to go ahead, and who would build and
-  maintain it.
+Pi added the PowerShell tool in v0.84.3. The gap came to light when this
+project moved from Pi v0.82.0 to v1.12.0.
 
 ## Scope
 
@@ -60,38 +42,24 @@ including those it runs from `codemode` scripts.
 - Protection from a determined attacker. The gates are safeguards for someone
   at the keyboard, not a security boundary.
 
-## Rules
+## Requirements
 
-1.  A PowerShell command from a model never runs without being checked.
-2.  If the user doesn't approve a command that needs approval, it doesn't run.
-3.  Users who don't turn on the PowerShell tool notice no difference.
+1.  With `command-gate` installed, a PowerShell command from a model runs only
+    if the gate allows it or the user approves it.
+2.  If the check fails or the gate can't ask for a required approval, the
+    command is refused.
+3.  Approval prompts look and behave like those for Bash commands.
+4.  Users who leave the PowerShell tool disabled see no change.
 
 ## Examples
 
-- **Rule 1, applies** — A model uses PowerShell to delete a folder. The user is
-  asked first, or the command is refused.
-
-- **Rule 1, doesn't apply** — The user types a command into Pi themselves. It
-  runs as it does today.
-
-- **Rule 2, applies** — The user is away from the keyboard, and doesn't answer
-  the prompt within 60 seconds. The command doesn't run.
-
-- **Rule 2, doesn't apply** — The gate allows a command without asking. There is
-  no prompt to answer, so it runs straight away.
-
-- **Rule 3, applies** — A user on Linux updates `command-gate`. Bash commands
-  are checked as before, and no PowerShell tool appears.
-
-- **Rule 3, doesn't apply** — A user on Windows has the PowerShell tool turned
-  on. After updating, they start to see prompts for its commands.
-
-## Non-functional requirements
-
-- **Security** — If a check can't be completed, or there is no way to ask the
-  user, the command is refused.
-
-- **Usability** — Prompts look and behave like those for Bash commands.
+- A model uses PowerShell to delete a folder. The user is asked first or the
+  command is refused. If the user leaves the prompt unanswered for 60 seconds,
+  the command doesn't run.
+- A command the gate allows without approval runs straight away.
+- A user types a command into Pi directly. It runs as it does today.
+- A user on Linux updates `command-gate`. Bash commands are checked as before,
+  and no PowerShell tool appears.
 
 ## Assumptions
 

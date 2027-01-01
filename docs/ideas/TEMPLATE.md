@@ -1,4 +1,4 @@
-# PRD title, eg. "Self-service refunds"
+# PRD title, eg. "Gate PowerShell commands"
 
 - **Authors** — Your Name [@your-github-handle], ...
 - **Created** — YYYY-MM-DD
@@ -15,61 +15,32 @@ another, say so here too. -->
 
 ## Summary
 
-A short, single-paragraph summary of the idea, in business terms.
+What should change for the user? Name the affected tools or workflows.
 
-## Outcome
+## Motivation
 
-- **Problem** — What is wrong or missing today, from the customer's point of
-  view?
-
-- **Goal** — What does success look like for the customer and the business?
-
-- **Why now?** — What triggered the need to act now?
-
-- **Success measure** — What measurable change will show that this worked?
-
-## Stakeholders
-
-Who is affected, who decides, and whose work changes as a result?
+Describe the problem, who encounters it, and why it matters. Include any
+assumptions, alternatives, or measures of success that affect the decision.
 
 ## Scope
 
-**In-scope** — What is covered?
+What does the change cover? Which related cases should stay as they are?
 
-**Out-of-scope** — What is deliberately excluded? Name the things a reader might
-reasonably assume are included.
+## Requirements
 
-## Rules
-
-What must always be true, or must never happen? Write each rule as a single
-declarative sentence, and number them.
-
-1.  Rule.
-2.  Rule.
+Number the proposed requirements. Describe observable behavior and any
+constraints on it, including security, usability, or performance. Give
+measurable targets where they matter. Link to any affected
+requirements in `docs/specs/`.
 
 ## Examples
 
-Give each rule at least one real case where it applies, and a similar case where
-it doesn't. Use plain language, not formal acceptance criteria.
-
-- **Rule 1, applies** — Example.
-
-- **Rule 1, doesn't apply** — Counterexample.
-
-## Non-functional requirements
-
-How well it must work — speed, scale, availability, security, privacy, and
-accessibility. State a measurable target where one exists.
-
-## Assumptions
-
-What is being taken for granted that the customer has not said? Each one is a
-risk to validate.
+Show what happens in a typical case and at the limits of the proposed scope.
+For example, what happens if a user dismisses an approval prompt?
 
 ## Open questions
 
-What is not yet known? Say who should answer each question, and whether it
-blocks a decision.
+Which questions block a decision? Which can wait until implementation?
 
 ## Decision
 

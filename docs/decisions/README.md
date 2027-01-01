@@ -2,8 +2,8 @@
 
 Each architecture decision record (ADR) explains a significant design choice
 and its alternatives. This permanent, append-only archive includes rejected
-proposals. For usage instructions, see each extension's `README.md` under
-[`src/extensions/`](../../src/extensions/).
+proposals. Link to the relevant PRD or requirement for the intended outcome.
+Focus the ADR on the technical choice and its consequences.
 
 ## Structure
 

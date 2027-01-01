@@ -1,41 +1,32 @@
 # 📋 Requirements specification
 
-[The specification](./SPECIFICATION.md) describes what users and models can
-expect from the harness infrastructure, and what happens when users install or
-update them. Keep it in sync with the code at the same revision.
+This specification describes the harness at this revision. Start with the
+[context](./context/README.md) to see when these requirements apply.
 
-A proposal explains why a behavior or quality should change. Link the
-originating [product idea](../ideas/README.md) if there is one. Record
-technical decisions in [ADRs](../decisions/README.md). Use a
-[delivery plan](../plans/README.md) to sequence the work across issues.
+## Behaviors
 
-## Structure
+- [B1 — Select extensions to install](./behaviors/B1.md)
+- [B2 — Switch roles during a conversation](./behaviors/B2.md)
+- [B3 — Review tool calls](./behaviors/B3.md)
+- [B4 — Run a single program](./behaviors/B4.md)
+- [B5 — Search the web and fetch pages](./behaviors/B5.md)
+- [B6 — Vary the working message](./behaviors/B6.md)
 
-Copy [the proposal template](./TEMPLATE.md) to
-`docs/specs/<slug>/README.md`.
+## Qualities
 
-```plaintext
-specs/
-├── SPECIFICATION.md  # The living specification. Updated in place.
-├── TEMPLATE.md       # The starting point for a new proposal.
-└── <slug>/           # One proposal.
-    ├── README.md     # The proposal itself.
-    └── …             # Supporting files, eg. sample tool calls.
-```
+- [Q1 — Preserve user roles](./qualities/Q1.md)
+- [Q2 — Require explicit approval for flagged tool calls](./qualities/Q2.md)
 
-The slug is the proposal's permanent identity.
+----
 
-## Lifecycle
+## Maintaining the specification
 
-```plaintext
-DRAFT ──> PROPOSED ──> ACCEPTED ──> RELEASED ──> SUPERSEDED
-              │
-              └──────> REJECTED
-```
+Update the affected files alongside the implementation. Record what users
+and models can observe, including what happens when an operation fails.
 
-Open a pull request with the proposal and the corresponding changes to
-`SPECIFICATION.md`. Merge accepted changes alongside their implementation.
-For a rejected proposal, revert the specification edits before merging.
+Give each new behavior or quality the next unused ID in its category and a file
+named after that ID, eg. `behaviors/B7.md`. Link it above. Keep IDs stable so
+plans and decisions can refer to them.
 
-Keep merged proposals as a permanent record. If a later proposal replaces
-one, mark the earlier proposal `SUPERSEDED` and link to its replacement.
+See the [contributing guidelines](../../CONTRIBUTING.md) for how to propose
+a change.

@@ -1,11 +1,12 @@
 # 🗺️ Delivery plans
 
-Use a delivery plan to sequence large units of work.
+Use a delivery plan when the order of work needs explaining.
 
 ## Structure
 
 Copy [the plan template](./TEMPLATE.md) to `docs/plans/<slug>/README.md`.
-Replace the example tasks and graph with the work needed for this plan.
+Link to the PRD, requirements, or ADRs that explain the work. Track task
+status in the linked issues or pull requests.
 
 ```plaintext
 plans/
@@ -20,13 +21,13 @@ The slug is the plan's permanent identity.
 ## Lifecycle
 
 ```plaintext
-DRAFT ──> PLANNED ──> IN PROGRESS ──> DONE
-            │             │
-            └─────────────┴────────> ABANDONED
+DRAFT ──> IN PROGRESS ──> DONE
+  │            │
+  └────────────┴────────> ABANDONED
 ```
 
 A plan is a mutable working document while it is open, and becomes immutable
 once it is done or abandoned.
 
-Keep the task breakdown and dependency graph current — adding, dropping, and
-re-sequencing tasks — as reality unfolds.
+Keep the task table current as dependencies change. Add a diagram only if
+it makes the sequence easier to follow.
