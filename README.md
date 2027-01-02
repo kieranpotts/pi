@@ -6,6 +6,11 @@
 
 I use these extensions when I'm at the keyboard working with Pi.
 
+> [!IMPORTANT]
+> This harness infrastructure is intended for coding agents that run in local
+> development environments. It is not intended for use in cloud CI/CD
+> environments, and it must not be used in production deployments.
+
 > [!WARNING]
 > I build these extensions for personal use. They may change, break, or
 > disappear at any time. I don't offer support or guarantee stability.
