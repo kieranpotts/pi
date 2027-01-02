@@ -27,6 +27,10 @@ contributors to this project.
   problem, desired outcome, and proposed requirements. Record the decision,
   including the reasons for rejecting an idea.
 
+- [**🔬 Research reports**](./docs/research/) — Cite external evidence when
+  the project's code and documentation leave a question unanswered and the
+  answer affects a decision.
+
 - [**📜 Architecture decision records**](./docs/decisions/) — Record significant
   technical choices, the alternatives, and their consequences. Write an ADR
   before building any new harness component, as agreed in

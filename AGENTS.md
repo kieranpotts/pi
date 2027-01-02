@@ -75,6 +75,8 @@ TypeScript source directly.
 
 - **`docs/plans/`** — Delivery plans.
 
+- **`docs/research/`** — Research reports.
+
 - **`docs/decisions/`** — Architecture decision records (ADRs).
 
 ## Documentation
@@ -104,6 +106,10 @@ for when to use each document. Small changes can go straight to implementation.
 - [**Requirements specification**](./docs/specs/README.md) describes current
   behavior and qualities. Update the affected files and index alongside the
   implementation.
+
+- [**Research reports**](./docs/research/README.md) document external evidence
+  for a decision. Use the report template and leave merged reports unchanged.
+  To update findings, write a new report and link to the previous one.
 
 - [**Delivery plans**](./docs/plans/README.md) are optional. Use them to
   sequence tasks. Track progress in the linked issues or pull requests.
