@@ -14,15 +14,14 @@ ACCEPTED
 This repository began as a bundle of extensions for the
 [Pi coding agent](https://pi.dev).
 
-This decision record records the broadening of this project's scope from
-"extensions for the Pi coding agent" to agent harness infrastructure in general
-— the whole software layer or scaffolding around LLMs that turns a model into
-a stateful, multi-step AI agent, and which keeps that agent operating within
-boundaries.
+This decision extends the project to the whole agent harness — the software
+layer around an LLM that turns it into a stateful, multi-step agent and keeps
+it operating within boundaries.
 
 ## Decision
 
-The following areas are in the scope of this project.
+The project remains limited to coding agents running in local development
+environments. It covers the following areas of the harness.
 
 - **Agent loop and orchestration** — Sending prompts and tool definitions,
   executing tool calls, feeding results back, and deciding when to stop or hand
@@ -35,8 +34,8 @@ The following areas are in the scope of this project.
   session state, and reading and writing durable files such as project
   instructions and preference notes.
 
-- **Workspace and sandboxing** — Isolating file edits, containers, and cloud
-  runtimes so mistakes don't wreck the host system.
+- **Workspace and sandboxing** — Isolating file edits and command execution
+  in local sandboxes or containers so mistakes don't wreck the host system.
 
 - **Guardrails and sensors** — Enforcing permissions, approvals, and audit logs,
   and running checks — deterministic (tests, linters, type checkers) or
